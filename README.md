@@ -1,19 +1,23 @@
 # SeviaFlow MCP
 
+**Preview only.** Not a stable or generally supported release; evaluate on synthetic data.
+
 Expose SeviaFlow resources to MCP clients using Laravel MCP's HTTP transport.
 Documentation and project: https://seviaflow.io · https://github.com/seviaflow/mcp
 
 ## Installation
 
-Requires PHP 8.2+, Laravel 12.41.1+ or 13, and SeviaFlow Core 0.1 beta.
+Requires PHP 8.2+ on Laravel 12 (12.41.1+) or PHP 8.3+ on Laravel 13, and SeviaFlow Core 0.1.0-beta.2 or a compatible later 0.1 beta.
 
 ```sh
-composer require seviaflow/mcp
+composer require seviaflow/core:^0.1.0-beta.2 seviaflow/mcp:^0.1.0-beta.2
 php artisan vendor:publish --tag=seviaflow-mcp-config
 ```
 
-Until this package is published on Packagist, configure its GitHub VCS repository
-in Composer and require `seviaflow/mcp:dev-feat/resource-mcp` for evaluation.
+The above command applies only after both compatible preview tags are available.
+Until then, use a disposable host with temporary path repositories for the
+reviewed candidate source; do not lower global minimum-stability or depend on a
+feature branch. The current public dev-main listing is not a tagged release.
 
 Enable `seviaflow-mcp.enabled` in the published config. The default endpoint is
 `/mcp/seviaflow`, protected by `auth:sanctum` and throttling. Install/configure
@@ -24,8 +28,7 @@ privileged service identity or anonymous fallback.
 
 ## Resource configuration
 
-Add this method directly to an existing registered SeviaFlow Resource. No Core
-upgrade or dependency on the REST API adapter is necessary.
+Add this method directly to an existing registered SeviaFlow Resource. The compatible Core version is required, but the REST API adapter is not.
 
 ```php
 use SeviaFlow\Mcp\McpResource;
@@ -101,8 +104,6 @@ Metadata permissions are `seviaflow.settings.view` / `seviaflow.settings.update`
 metadata and changes deny access by default. These abilities do not replace record
 CRUD permissions. Endpoint path and authentication middleware are not editable.
 
-This integration currently requires Core branch `feat/module-configuration` until
-a tagged Core release includes the registry. Composer repositories are root-only:
-consuming applications must also configure the Core GitHub VCS repository and
-explicitly require `seviaflow/core:dev-feat/module-configuration` during evaluation.
-Before a release, replace this development dependency with the new Core tag.
+The feature-branch dependency has been removed. The registry is present in
+Core’s beta.2 candidate. Before tagging MCP, verify the released Core package
+through Packagist and repeat the authenticated permission/scoping tests.
